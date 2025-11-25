@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>EcoQR 냉장고 매니저</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- QR 라이브러리(jsQR) CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+<body>
+  <!-- 스플래시 화면 -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <img src="ref.jpg" alt="냉장고 이미지" class="splash-fridge" />
+      <div class="splash-text-main">Esg와 SDGs 1조</div>
+      <div class="splash-text-sub">기말 시제품</div>
+    </div>
+  </div>
+
+  <!-- 상단 바 -->
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="logo-icon">🧊</span>
+      <h1>EcoQR 냉장고</h1>
+    </div>
+    <div class="top-right">
+      <select id="fridgeSelect" class="fridge-select"></select>
+      <button id="manageFridgeBtn" class="btn primary">냉장고 관리</button>
+    </div>
+  </header>
+
+  <!-- 메인 레이아웃 (모바일 기준 세로 1열) -->
+  <main class="layout">
+    <!-- 냉장고 재고 카드 -->
+    <section class="card inventory">
+      <div class="card-header inventory-header">
+        <div>
+          <h2 id="inventoryTitle">냉장고 재고 목록</h2>
+          <p class="sub-text" id="todayText"></p>
+        </div>
+        <p class="sub-text">품목 이름만 목록에 표시되고, 눌러서 세부정보를 확인합니다.</p>
+      </div>
+      <div id="itemList" class="item-list">
+        <!-- JS에서 동적으로 채움 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 냉장고 관리 모달 (목록/추가/삭제) -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>냉장고 관리</h3>
+        <button id="modalCloseBtn" class="icon-btn">✖</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-label">냉장고 목록</p>
+        <ul id="fridgeListInModal" class="fridge-list"></ul>
+
+        <hr class="modal-divider" />
+
+        <label for="fridgeNameInput" class="modal-label">새 냉장고 이름</label>
+        <input id="fridgeNameInput" type="text" placeholder="예: 자취방 냉장고" />
+      </div>
+      <div class="modal-footer">
+        <button id="modalCancelBtn" class="btn">닫기</button>
+        <button id="modalAddBtn" class="btn primary">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR 스캐너 모달 -->
+  <div id="qrModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal qr-modal">
+      <div class="modal-header">
+        <h3>QR 스캐너</h3>
+        <button id="qrModalCloseBtn" class="icon-btn">✖</button>
+      </div>
+      <div class="modal-body qr-body">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" hidden></canvas>
+
+        <div class="scanner-bottom-row">
+          <button id="manualAddBtn" class="btn secondary">수동 추가</button>
+        </div>
+
+        <div class="scan-log">
+          <h3>최근 스캔 기록</h3>
+          <ul id="scanLogList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 중앙 둥근 QR 버튼 -->
+   <button id="fabQR" class="fab-qr">
+    QR
+  </button>
+
+  <!-- 스플래시 강제 제거 스크립트 -->
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var splash = document.getElementById('splash');
+        if (splash) {
+          splash.classList.add('hide');
+          setTimeout(function () {
+            splash.classList.add('hidden');
+          }, 700);
+        }
+      }, 3000); // 3초 후 사라지기
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

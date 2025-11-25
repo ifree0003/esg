@@ -1,0 +1,397 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ======================= */
+/* 전역 폰트 & 기본 크기    */
+/* ======================= */
+body {
+  margin: 0;
+  font-family: "Apple SD Gothic Neo", "NanumSquareRound", "Noto Sans KR",
+    system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 32px; /* 전체 글씨 아주 크게 */
+  background: #ffffff;
+  color: #111827;
+  padding-bottom: 240px; /* QR 버튼 자리 */
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ======================= */
+/*   스플래시 화면 (초대형) */
+/* ======================= */
+.splash {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  transition: opacity 0.6s ease;
+}
+
+.splash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-inner {
+  text-align: center;
+}
+
+/* 이미지 거의 화면 가득 */
+.splash-fridge {
+  width: 90vw;
+  height: 70vh;
+  object-fit: contain;
+  margin-bottom: 40px;
+}
+
+.splash-text-main {
+  font-size: 60px; /* 매우 크게 */
+  font-weight: 900;
+  color: #059669;
+}
+
+.splash-text-sub {
+  margin-top: 20px;
+  font-size: 40px;
+  color: #4b5563;
+}
+
+/* ======================= */
+/* 상단바 (초대형)          */
+/* ======================= */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 30px;
+  background: #ffffff;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-icon {
+  font-size: 48px; /* 아이콘 크게 */
+}
+
+.top-bar h1 {
+  font-size: 42px; /* 제목 크게 */
+  margin: 0;
+  font-weight: 900;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.fridge-select {
+  padding: 14px 22px;
+  font-size: 32px;
+  border-radius: 999px;
+  border: 2px solid #d1d5db;
+}
+
+/* ======================= */
+/* 버튼 (초대형)           */
+/* ======================= */
+.btn {
+  font-size: 32px;
+  padding: 16px 26px;
+  border-radius: 999px;
+  border: 2px solid #d1d5db;
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.primary {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+}
+
+.btn.secondary {
+  background: #e3f9e5;
+  border-color: #a7f3d0;
+  color: #03543f;
+}
+
+.icon-btn {
+  font-size: 44px;
+}
+
+/* ======================= */
+/* 메인 레이아웃           */
+/* ======================= */
+.layout {
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* 카드 */
+.card {
+  background: #ffffff;
+  border-radius: 30px;
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 26px 30px;
+  border-bottom: 2px solid #e5e7eb;
+  background: #f0fdf4;
+}
+
+.card-header h2 {
+  font-size: 40px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.sub-text {
+  margin-top: 8px;
+  font-size: 28px;
+  color: #6b7280;
+}
+
+/* ======================= */
+/* 목록 화면 (초대형)       */
+/* ======================= */
+.inventory-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px;
+  border-radius: 24px;
+  border: 2px solid #e5e7eb;
+  margin-bottom: 14px;
+  background: #fafafa;
+  font-size: 36px;
+}
+
+.inventory-list-item-name {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.inventory-list-empty {
+  font-size: 32px;
+  padding: 20px 4px;
+}
+
+/* ======================= */
+/* 상세 화면 (초대형)       */
+/* ======================= */
+.detail-container {
+  padding: 20px 8px 30px;
+}
+
+.detail-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.detail-title {
+  font-size: 48px;
+  font-weight: 900;
+}
+
+.detail-section {
+  margin-bottom: 30px;
+}
+
+.detail-label {
+  font-size: 32px;
+  color: #6b7280;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.detail-value {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.detail-input {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 32px;
+  border-radius: 20px;
+  border: 2px solid #d1d5db;
+}
+
+.detail-row-inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 이미지 크게 (스크롤 없이, 전체 보임) */
+.detail-image-preview {
+  width: 100%;
+  max-height: none;     /* 세로 제한 제거 */
+  object-fit: contain;  /* 절대 짤리지 않음 */
+  border-radius: 20px;
+  background-color: #fafafa;
+  border: 2px solid #e5e7eb;
+  margin-top: 14px;
+}
+
+/* D-Day pill */
+.pill {
+  padding: 10px 18px;
+  font-size: 28px;
+  font-weight: 900;
+  border-radius: 999px;
+}
+
+/* ======================= */
+/* 모달 (초대형)           */
+/* ======================= */
+.modal {
+  width: 600px;
+  max-width: 95vw;
+  border-radius: 30px;
+}
+
+.modal-header,
+.modal-footer {
+  padding: 26px 30px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.modal-header h3 {
+  font-size: 40px;
+  margin: 0;
+}
+
+.modal-body {
+  padding: 26px 30px;
+  font-size: 32px;
+}
+
+.modal-body input {
+  font-size: 32px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  border: 2px solid #d1d5db;
+}
+
+/* ======================= */
+/* QR 모달 (초대형)        */
+/* ======================= */
+.qr-modal {
+  width: 650px;
+  max-width: 98vw;
+}
+
+#video {
+  width: 100%;
+  min-height: 400px;
+  border-radius: 28px;
+  background: #f3f4f6;
+}
+
+.scanner-hint {
+  font-size: 26px;
+  margin-top: 20px;
+}
+
+/* ======================= */
+/* QR 버튼 (초대형)        */
+/* ======================= */
+.fab-qr {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top, #22c55e, #059669);
+  color: white;
+  font-size: 60px; /* 아이콘 크게 */
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 26px 60px rgba(16, 185, 129, 0.9);
+
+  
+}
+
+/* ====================================================== */
+/*             ★ 모달 숨김/표시 + 중앙정렬 패치 ★        */
+/* ====================================================== */
+
+.modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: rgba(0,0,0,0.55) !important;
+  display: none !important;     /* 기본은 감춰져야 함 */
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+}
+
+/* .hidden 클래스가 있을 때 완전 숨김 */
+.modal-backdrop.hidden {
+  display: none !important;
+}
+
+/* .hidden 없으면 보여야 함 */
+.modal-backdrop:not(.hidden) {
+  display: flex !important;
+}
+
+/* 모달 창 */
+.modal {
+  background: #ffffff !important;
+  border-radius: 30px !important;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35) !important;
+  max-width: 95vw !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  z-index: 10000 !important;
+}
+
+/* =========================== */
+/*   냉장고 관리 삭제 버튼 2배   */
+/* =========================== */
+
+.fridge-item-btn {
+  font-size: 20px !important;   /* 텍스트 2배 */
+  padding: 10px 18px !important; /* 버튼 크기 2배 */
+  border-radius: 16px !important;
+}
+
+/* 삭제 버튼(빨간색) */
+.fridge-item-btn.delete {
+  font-size: 20px !important;
+  padding: 10px 18px !important;
+}
